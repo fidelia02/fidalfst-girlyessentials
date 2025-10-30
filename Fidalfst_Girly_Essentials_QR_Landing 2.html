@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fidalfst Girly Essentials</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;padding:24px;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;min-height:100vh;background:#fff}
+    .card{max-width:420px;width:100%;text-align:center;padding:18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,0.06)}
+    h1{margin:0 0 6px;font-size:20px}
+    p{margin:0 0 12px;color:#555}
+    .btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+    .green{background:#25D366;color:#fff}
+    .blue{background:#0077FF;color:#fff}
+    .muted{background:#f3f4f6;color:#111}
+    .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    input[name="name"]{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-bottom:10px}
+    small{color:#777}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Welcome to Fidalfst Girly Essentials</h1>
+    <p>Scan to visit our pages or message us on WhatsApp.</p>
+
+    <input id="visitorName" name="name" placeholder="Type your name (e.g. Mary)" />
+
+    <div class="links">
+      <a id="websiteBtn" class="btn muted" href="https://fidalfstgirlyessentials.bumpa.shop" target="_blank" rel="noopener">Visit website</a>
+      <a id="tiktokBtn" class="btn blue" href="https://www.tiktok.com/@fidalfst_girlyessentials?_t=ZS-90ybfWkzLb6&_r=1" target="_blank" rel="noopener">TikTok</a>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <a id="waBtn" class="btn green" href="#" onclick="openWhatsApp(event)">Message us on WhatsApp</a>
+
+    <div style="height:10px"></div>
+    <small>We will open WhatsApp with a short message which you can edit before sending.</small>
+  </div>
+
+<script>
+  const phone = "2348163379545"; // e.g. "2348012345678" (country code + number, no plus, no spaces)
+  function encodeMsg(name){
+    const base = `Hi I’m ${name || '[name]'}, I will love to shop from your brand`;
+    return encodeURIComponent(base);
+  }
+
+  function openWhatsApp(e){
+    e && e.preventDefault();
+    const name = (document.getElementById('visitorName').value || '').trim();
+    const text = encodeMsg(name || '');
+    const url = `https://wa.me/${phone}?text=${text}`;
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
